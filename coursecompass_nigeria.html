@@ -1,0 +1,609 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.cc-wrap { min-height: 100vh; background: var(--surface-0); }
+
+.cc-hero {
+  background: linear-gradient(135deg, #0f2027, #1a3a4a, #0d5c4a);
+  padding: 2.5rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cc-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: -40px; right: -40px; bottom: -40px;
+  background: radial-gradient(ellipse at 30% 50%, rgba(29,158,117,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 30%, rgba(29,158,117,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cc-logo { font-size: 13px; font-weight: 500; color: #5DCAA5; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.cc-title { font-size: clamp(28px, 5vw, 42px); font-weight: 700; color: #ffffff; line-height: 1.15; margin-bottom: 0.5rem; }
+.cc-title span { color: #5DCAA5; }
+.cc-tagline { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 2rem; font-style: italic; }
+
+.cc-search-box {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.cc-search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 1rem 1.25rem;
+  font-size: 16px;
+  color: #fff;
+  outline: none;
+}
+.cc-search-box input::placeholder { color: rgba(255,255,255,0.45); }
+.cc-search-btn {
+  background: #1D9E75;
+  border: none;
+  padding: 1rem 1.5rem;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.cc-search-btn:hover { background: #5DCAA5; color: #04342C; }
+
+.cc-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 1.25rem; }
+.cc-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.75);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cc-pill:hover { background: rgba(29,158,117,0.3); border-color: #5DCAA5; color: #fff; }
+
+.cc-main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+.cc-landing { text-align: center; padding: 3rem 1rem; }
+.cc-landing h2 { font-size: 22px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.75rem; }
+.cc-landing p { color: var(--text-secondary); font-size: 15px; max-width: 480px; margin: 0 auto 2rem; line-height: 1.6; }
+
+.cc-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 1.5rem; }
+.cc-feat {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+.cc-feat i { font-size: 24px; color: #1D9E75; margin-bottom: 8px; display: block; }
+.cc-feat h3 { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+.cc-feat p { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+.cc-loading { text-align: center; padding: 3rem; color: var(--text-secondary); }
+.cc-spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: #1D9E75; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cc-result { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.cc-course-header {
+  background: linear-gradient(135deg, #0f2027, #1a3a4a);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.cc-course-header::after {
+  content: '';
+  position: absolute;
+  right: -20px; top: -20px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: rgba(29,158,117,0.15);
+}
+.cc-course-badge { display: inline-block; background: rgba(29,158,117,0.25); color: #5DCAA5; border: 1px solid rgba(93,202,165,0.3); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; margin-bottom: 0.75rem; }
+.cc-course-title { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+.cc-course-sub { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+.cc-score-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 1.25rem; }
+.cc-score {
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.75rem;
+  text-align: center;
+}
+.cc-score-val { font-size: 22px; font-weight: 700; color: #5DCAA5; }
+.cc-score-lbl { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+.cc-tabs { display: flex; gap: 4px; margin-bottom: 1.25rem; overflow-x: auto; padding-bottom: 2px; }
+.cc-tab {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  color: var(--text-secondary);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.cc-tab.active { background: #1D9E75; border-color: #1D9E75; color: #fff; font-weight: 500; }
+.cc-tab:hover:not(.active) { background: var(--surface-1); color: var(--text-primary); }
+
+.cc-panel { display: none; }
+.cc-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+.cc-section { margin-bottom: 1.5rem; }
+.cc-section h3 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cc-section h3 i { color: #1D9E75; font-size: 18px; }
+
+.cc-card {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 10px;
+}
+.cc-card h4 { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 6px; }
+.cc-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+.cc-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cc-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+
+.cc-job-card {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.cc-job-card .jc-type { font-size: 11px; font-weight: 500; color: #1D9E75; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.cc-job-card h4 { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+.cc-job-card p { font-size: 12px; color: var(--text-secondary); }
+
+.cc-skill-bar-wrap { margin-bottom: 10px; }
+.cc-skill-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-primary); margin-bottom: 4px; }
+.cc-skill-track { height: 8px; background: var(--surface-1); border-radius: 4px; overflow: hidden; }
+.cc-skill-fill { height: 100%; border-radius: 4px; background: #1D9E75; transition: width 0.8s ease; }
+.cc-skill-fill.amber { background: #EF9F27; }
+.cc-skill-fill.blue { background: #378ADD; }
+
+.cc-salary-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cc-salary-cell {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  text-align: center;
+}
+.cc-salary-cell .sl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+.cc-salary-cell .sv { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.cc-salary-cell .si { font-size: 12px; color: #1D9E75; margin-top: 2px; }
+
+.cc-tag { display: inline-block; background: var(--surface-1); border: 0.5px solid var(--border); color: var(--text-secondary); font-size: 12px; padding: 4px 10px; border-radius: 12px; margin: 3px; }
+.cc-tag.green { background: #E1F5EE; color: #0F6E56; border-color: #9FE1CB; }
+.cc-tag.blue { background: #E6F1FB; color: #185FA5; border-color: #B5D4F4; }
+.cc-tag.amber { background: #FAEEDA; color: #854F0B; border-color: #FAC775; }
+
+.cc-misconception {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.cc-mis-row { display: grid; grid-template-columns: 1fr 1fr; }
+.cc-mis-cell { padding: 0.875rem 1rem; font-size: 13px; line-height: 1.5; }
+.cc-mis-cell.myth { color: var(--text-secondary); border-right: 0.5px solid var(--border); }
+.cc-mis-cell.fact { color: var(--text-primary); }
+.cc-mis-hdr { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-1); }
+.cc-mis-hdr div { padding: 0.5rem 1rem; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+
+.cc-roadmap { position: relative; padding-left: 28px; }
+.cc-roadmap::before { content:''; position:absolute; left:9px; top:8px; bottom:8px; width:2px; background:var(--border-strong); border-radius:1px; }
+.cc-rm-item { position: relative; margin-bottom: 16px; }
+.cc-rm-item::before { content:''; position:absolute; left:-23px; top:6px; width:10px; height:10px; border-radius:50%; background:#1D9E75; border:2px solid var(--surface-0); }
+.cc-rm-item h4 { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+.cc-rm-item p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+.cc-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.cc-ai-badge.safe { background: #E1F5EE; color: #0F6E56; }
+.cc-ai-badge.medium { background: #FAEEDA; color: #854F0B; }
+
+.cc-cta-box {
+  background: linear-gradient(135deg, #0f2027, #1a3a4a);
+  border-radius: 14px;
+  padding: 1.75rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+.cc-cta-box h3 { color: #fff; font-size: 18px; margin-bottom: 0.5rem; }
+.cc-cta-box p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 1.25rem; }
+.cc-cta-btn {
+  background: #1D9E75;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cc-cta-btn:hover { background: #5DCAA5; color: #04342C; }
+
+.cc-error { text-align:center; padding:2rem; color:var(--text-secondary); }
+.cc-error i { font-size:32px; margin-bottom:12px; display:block; color:var(--text-muted); }
+</style>
+
+<div class="cc-wrap">
+  <div class="cc-hero">
+    <div class="cc-logo"><i class="ti ti-compass" aria-hidden="true"></i> CourseCompass Nigeria</div>
+    <h1 class="cc-title">Know Your <span>Course.</span><br>Own Your Future.</h1>
+    <p class="cc-tagline">"Helping students understand their future before it's too late."</p>
+    <div class="cc-search-box">
+      <input type="text" id="courseInput" placeholder="Type any Nigerian university course e.g. Statistics, Physiology..." autocomplete="off" />
+      <button class="cc-search-btn" onclick="searchCourse()"><i class="ti ti-search" aria-hidden="true"></i> Explore</button>
+    </div>
+    <div class="cc-pills">
+      <span class="cc-pill" onclick="quickSearch('Physiology')">Physiology</span>
+      <span class="cc-pill" onclick="quickSearch('Statistics')">Statistics</span>
+      <span class="cc-pill" onclick="quickSearch('Mass Communication')">Mass Communication</span>
+      <span class="cc-pill" onclick="quickSearch('Medical Laboratory Science')">MLS</span>
+      <span class="cc-pill" onclick="quickSearch('Biochemistry')">Biochemistry</span>
+      <span class="cc-pill" onclick="quickSearch('Library and Information Science')">Library Science</span>
+      <span class="cc-pill" onclick="quickSearch('Computer Science')">Computer Science</span>
+      <span class="cc-pill" onclick="quickSearch('Yoruba')">Yoruba</span>
+    </div>
+  </div>
+
+  <div class="cc-main">
+    <div id="cc-landing" class="cc-landing">
+      <h2>Your Nigerian course intelligence platform</h2>
+      <p>Type any university course and get careers, salaries, skills, software, certifications, and a complete success roadmap — powered by AI.</p>
+      <div class="cc-features">
+        <div class="cc-feat"><i class="ti ti-briefcase" aria-hidden="true"></i><h3>Career paths</h3><p>Government, private, remote, freelance</p></div>
+        <div class="cc-feat"><i class="ti ti-currency-naira" aria-hidden="true"></i><h3>Salary data</h3><p>Nigeria and international</p></div>
+        <div class="cc-feat"><i class="ti ti-code" aria-hidden="true"></i><h3>Digital skills</h3><p>Software and tools to master</p></div>
+        <div class="cc-feat"><i class="ti ti-certificate" aria-hidden="true"></i><h3>Certifications</h3><p>Nigerian and global credentials</p></div>
+        <div class="cc-feat"><i class="ti ti-robot" aria-hidden="true"></i><h3>AI impact</h3><p>Future safety score</p></div>
+        <div class="cc-feat"><i class="ti ti-building-store" aria-hidden="true"></i><h3>Business ideas</h3><p>Entrepreneurship opportunities</p></div>
+      </div>
+    </div>
+    <div id="cc-loading" class="cc-loading" style="display:none">
+      <div class="cc-spinner"></div>
+      <p>Analysing course intelligence...</p>
+    </div>
+    <div id="cc-result" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+const courseInput = document.getElementById('courseInput');
+courseInput.addEventListener('keydown', e => { if(e.key==='Enter') searchCourse(); });
+
+function quickSearch(name) {
+  courseInput.value = name;
+  searchCourse();
+}
+
+function searchCourse() {
+  const query = courseInput.value.trim();
+  if (!query) return;
+  document.getElementById('cc-landing').style.display = 'none';
+  document.getElementById('cc-loading').style.display = 'block';
+  document.getElementById('cc-result').style.display = 'none';
+  fetchCourse(query);
+}
+
+async function fetchCourse(query) {
+  const systemPrompt = `You are CourseCompass Nigeria — a Nigerian university course intelligence expert. Return ONLY valid JSON (no markdown, no code fences, no extra text).
+
+Given a course name, return a comprehensive JSON object with this exact structure:
+{
+  "name": "Full course name",
+  "faculty": "Faculty name",
+  "degree": "Degree type (B.Sc., B.A., B.Eng., etc.)",
+  "duration": "4 years",
+  "description": "2-3 sentence clear description for a confused Nigerian student",
+  "whyStudentsGetIt": "1-2 sentences about why students often end up in this course via transfers",
+  "misconceptions": [
+    {"myth": "myth text", "fact": "fact text"},
+    {"myth": "myth text", "fact": "fact text"},
+    {"myth": "myth text", "fact": "fact text"}
+  ],
+  "scores": {
+    "nigerianDemand": 72,
+    "globalDemand": 68,
+    "salaryScore": 65,
+    "entrepreneurship": 70,
+    "remotePotential": 55,
+    "aiResistance": 78,
+    "futureRelevance": 75
+  },
+  "careers": {
+    "government": ["job1", "job2", "job3", "job4"],
+    "private": ["job1", "job2", "job3", "job4"],
+    "international": ["job1", "job2", "job3"],
+    "remote": ["job1", "job2", "job3"],
+    "freelance": ["job1", "job2", "job3"],
+    "entrepreneurship": ["business idea 1", "business idea 2", "business idea 3"]
+  },
+  "workplaces": {
+    "government": ["org1", "org2", "org3", "org4", "org5"],
+    "private": ["company1", "company2", "company3", "company4"],
+    "international": ["org1", "org2", "org3"]
+  },
+  "salary": {
+    "entryNigeria": "₦80,000 – ₦150,000/month",
+    "midNigeria": "₦200,000 – ₦400,000/month",
+    "seniorNigeria": "₦500,000 – ₦1,000,000/month",
+    "international": "$40,000 – $90,000/year"
+  },
+  "digitalSkills": {
+    "essential": ["skill1", "skill2", "skill3"],
+    "intermediate": ["skill1", "skill2", "skill3"],
+    "advanced": ["skill1", "skill2", "skill3"],
+    "future": ["skill1", "skill2"]
+  },
+  "software": [
+    {"name": "Software name", "importance": "High/Medium", "demand": "High/Medium/Low"},
+    {"name": "Software name", "importance": "High", "demand": "High"},
+    {"name": "Software name", "importance": "Medium", "demand": "High"},
+    {"name": "Software name", "importance": "High", "demand": "High"},
+    {"name": "Software name", "importance": "Medium", "demand": "Medium"}
+  ],
+  "aiImpact": {
+    "risk": "Low/Medium/High",
+    "safetyScore": 75,
+    "aiTools": ["tool1", "tool2", "tool3"],
+    "futureNote": "1-2 sentences about AI's effect on this field"
+  },
+  "certifications": {
+    "nigerian": ["cert1", "cert2"],
+    "international": ["cert1", "cert2", "cert3"]
+  },
+  "roadmap": [
+    {"year": "100 Level", "focus": "Foundation", "actions": "key activities and courses"},
+    {"year": "200 Level", "focus": "Exploration", "actions": "key activities"},
+    {"year": "300 Level", "focus": "Specialisation", "actions": "internships, skills"},
+    {"year": "400 Level", "focus": "Launch", "actions": "final projects, certifications"},
+    {"year": "After graduation", "focus": "Career", "actions": "next steps"}
+  ],
+  "personalityFit": ["trait1", "trait2", "trait3", "trait4"],
+  "quickWins": ["actionable tip 1", "actionable tip 2", "actionable tip 3", "tip 4"]
+}
+
+Make all data Nigeria-specific and realistic. Be encouraging — many of these courses are underrated. Return ONLY the JSON object.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: `Course: ${query}` }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || '';
+    let clean = text.replace(/```json|```/g, '').trim();
+    const start = clean.indexOf('{');
+    const end = clean.lastIndexOf('}');
+    if (start !== -1 && end !== -1) clean = clean.slice(start, end+1);
+    const course = JSON.parse(clean);
+    renderResult(course);
+  } catch(e) {
+    document.getElementById('cc-loading').style.display = 'none';
+    document.getElementById('cc-result').innerHTML = `<div class="cc-error"><i class="ti ti-alert-circle"></i><p>Could not load course data. Please try again or check your connection.</p><button onclick="searchCourse()" style="margin-top:12px;padding:8px 20px;background:#1D9E75;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;">Retry</button></div>`;
+    document.getElementById('cc-result').style.display = 'block';
+  }
+}
+
+function renderResult(c) {
+  document.getElementById('cc-loading').style.display = 'none';
+  const el = document.getElementById('cc-result');
+  el.style.display = 'block';
+
+  const scoreItems = [
+    ['Nigerian demand', c.scores.nigerianDemand],
+    ['Global demand', c.scores.globalDemand],
+    ['Salary', c.scores.salaryScore],
+    ['Entrepreneurship', c.scores.entrepreneurship],
+    ['Remote work', c.scores.remotePotential],
+    ['AI resistance', c.scores.aiResistance],
+    ['Future relevance', c.scores.futureRelevance],
+  ];
+
+  const aiColor = c.aiImpact.risk === 'Low' ? 'safe' : 'medium';
+  const aiIcon = c.aiImpact.risk === 'Low' ? 'ti-shield-check' : 'ti-alert-triangle';
+
+  el.innerHTML = `
+  <div class="cc-result">
+    <div class="cc-course-header">
+      <div class="cc-course-badge">${c.faculty} &bull; ${c.degree} &bull; ${c.duration}</div>
+      <div class="cc-course-title">${c.name}</div>
+      <div class="cc-course-sub">${c.description}</div>
+      <div class="cc-score-row">
+        ${scoreItems.map(([l,v])=>`<div class="cc-score"><div class="cc-score-val">${v}<small style="font-size:13px">/100</small></div><div class="cc-score-lbl">${l}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="cc-tabs" id="tabsRow">
+      <div class="cc-tab active" onclick="switchTab('overview')">Overview</div>
+      <div class="cc-tab" onclick="switchTab('careers')">Careers & workplaces</div>
+      <div class="cc-tab" onclick="switchTab('salary')">Salary</div>
+      <div class="cc-tab" onclick="switchTab('skills')">Skills & software</div>
+      <div class="cc-tab" onclick="switchTab('certs')">Certifications</div>
+      <div class="cc-tab" onclick="switchTab('roadmap')">Roadmap</div>
+      <div class="cc-tab" onclick="switchTab('ai')">AI impact</div>
+    </div>
+
+    <div id="panel-overview" class="cc-panel active">
+      <div class="cc-section">
+        <h3><i class="ti ti-info-circle" aria-hidden="true"></i> Why students often get this course</h3>
+        <div class="cc-card"><p>${c.whyStudentsGetIt}</p></div>
+      </div>
+      <div class="cc-section">
+        <h3><i class="ti ti-bulb" aria-hidden="true"></i> Misconceptions vs reality</h3>
+        <div class="cc-misconception">
+          <div class="cc-mis-hdr"><div>❌ Misconception</div><div>✅ Reality</div></div>
+          ${c.misconceptions.map(m=>`<div class="cc-mis-row"><div class="cc-mis-cell myth">${m.myth}</div><div class="cc-mis-cell fact">${m.fact}</div></div>`).join('')}
+        </div>
+      </div>
+      <div class="cc-section">
+        <h3><i class="ti ti-user-check" aria-hidden="true"></i> Who thrives in this course</h3>
+        <div class="cc-card"><div>${c.personalityFit.map(t=>`<span class="cc-tag green">${t}</span>`).join('')}</div></div>
+      </div>
+      <div class="cc-section">
+        <h3><i class="ti ti-rocket" aria-hidden="true"></i> Quick wins — start today</h3>
+        <div class="cc-card">
+          ${c.quickWins.map((w,i)=>`<div style="display:flex;gap:10px;margin-bottom:${i<c.quickWins.length-1?'10px':'0'}"><span style="min-width:22px;height:22px;background:#1D9E75;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0">${i+1}</span><span style="font-size:14px;color:var(--text-primary);line-height:1.5">${w}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-careers" class="cc-panel">
+      <div class="cc-section">
+        <h3><i class="ti ti-building" aria-hidden="true"></i> Career opportunities</h3>
+        <div class="cc-grid2">
+          <div class="cc-job-card"><div class="jc-type">🏛 Government</div><h4>Public sector roles</h4>${c.careers.government.map(j=>`<p>• ${j}</p>`).join('')}</div>
+          <div class="cc-job-card"><div class="jc-type">🏢 Private sector</div><h4>Corporate roles</h4>${c.careers.private.map(j=>`<p>• ${j}</p>`).join('')}</div>
+          <div class="cc-job-card"><div class="jc-type">🌍 International</div><h4>Global opportunities</h4>${c.careers.international.map(j=>`<p>• ${j}</p>`).join('')}</div>
+          <div class="cc-job-card"><div class="jc-type">💻 Remote & freelance</div><h4>Work from anywhere</h4>${[...c.careers.remote,...c.careers.freelance].map(j=>`<p>• ${j}</p>`).join('')}</div>
+        </div>
+      </div>
+      <div class="cc-section">
+        <h3><i class="ti ti-building-store" aria-hidden="true"></i> Entrepreneurship opportunities</h3>
+        <div class="cc-card">${c.careers.entrepreneurship.map(b=>`<span class="cc-tag amber">${b}</span>`).join('')}</div>
+      </div>
+      <div class="cc-section">
+        <h3><i class="ti ti-map-pin" aria-hidden="true"></i> Where to work</h3>
+        <div class="cc-card">
+          <div style="margin-bottom:10px"><div style="font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:6px">GOVERNMENT BODIES</div>${c.workplaces.government.map(o=>`<span class="cc-tag">${o}</span>`).join('')}</div>
+          <div style="margin-bottom:10px"><div style="font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:6px">COMPANIES & ORGANIZATIONS</div>${c.workplaces.private.map(o=>`<span class="cc-tag blue">${o}</span>`).join('')}</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:6px">INTERNATIONAL</div>${c.workplaces.international.map(o=>`<span class="cc-tag green">${o}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-salary" class="cc-panel">
+      <div class="cc-section">
+        <h3><i class="ti ti-currency-naira" aria-hidden="true"></i> Salary intelligence</h3>
+        <div class="cc-salary-row">
+          <div class="cc-salary-cell"><div class="sl">Entry level</div><div class="sv">${c.salary.entryNigeria}</div><div class="si">Nigeria</div></div>
+          <div class="cc-salary-cell"><div class="sl">Mid-level</div><div class="sv">${c.salary.midNigeria}</div><div class="si">Nigeria</div></div>
+          <div class="cc-salary-cell"><div class="sl">Senior</div><div class="sv">${c.salary.seniorNigeria}</div><div class="si">Nigeria</div></div>
+          <div class="cc-salary-cell"><div class="sl">International</div><div class="sv" style="font-size:13px">${c.salary.international}</div><div class="si">USD/year</div></div>
+        </div>
+        <div class="cc-cta-box" style="margin-top:1.25rem">
+          <h3>Want to earn more?</h3>
+          <p>Your salary multiplies when you combine your degree with in-demand digital skills and certifications.</p>
+          <button class="cc-cta-btn" onclick="sendPrompt('How can I earn more with ${c.name}? What skills and certifications should I get?')">Show me how ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-skills" class="cc-panel">
+      <div class="cc-section">
+        <h3><i class="ti ti-layers" aria-hidden="true"></i> Digital skills roadmap</h3>
+        <div class="cc-card">
+          <div style="margin-bottom:12px"><div style="font-size:12px;font-weight:500;color:#1D9E75;margin-bottom:6px">ESSENTIAL (start now)</div>${c.digitalSkills.essential.map(s=>`<span class="cc-tag green">${s}</span>`).join('')}</div>
+          <div style="margin-bottom:12px"><div style="font-size:12px;font-weight:500;color:#EF9F27;margin-bottom:6px">INTERMEDIATE</div>${c.digitalSkills.intermediate.map(s=>`<span class="cc-tag amber">${s}</span>`).join('')}</div>
+          <div style="margin-bottom:12px"><div style="font-size:12px;font-weight:500;color:#378ADD;margin-bottom:6px">ADVANCED</div>${c.digitalSkills.advanced.map(s=>`<span class="cc-tag blue">${s}</span>`).join('')}</div>
+          <div><div style="font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:6px">FUTURE SKILLS</div>${c.digitalSkills.future.map(s=>`<span class="cc-tag">${s}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="cc-section">
+        <h3><i class="ti ti-apps" aria-hidden="true"></i> Software to master</h3>
+        ${c.software.map(s=>{
+          const imp = s.importance==='High'?90:s.importance==='Medium'?60:40;
+          const demColor = s.demand==='High'?'green':s.demand==='Medium'?'amber':'';
+          return `<div class="cc-skill-bar-wrap"><div class="cc-skill-label"><span>${s.name}</span><span class="cc-tag ${demColor}" style="margin:0;padding:2px 8px;font-size:11px">${s.demand} demand</span></div><div class="cc-skill-track"><div class="cc-skill-fill ${imp<75?'amber':''}" style="width:${imp}%"></div></div></div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div id="panel-certs" class="cc-panel">
+      <div class="cc-section">
+        <h3><i class="ti ti-certificate" aria-hidden="true"></i> Professional certifications</h3>
+        <div class="cc-grid2">
+          <div class="cc-card"><h4 style="margin-bottom:8px">🇳🇬 Nigerian certifications</h4>${c.certifications.nigerian.map(cert=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><i class="ti ti-check" style="color:#1D9E75;font-size:14px" aria-hidden="true"></i><span style="font-size:13px;color:var(--text-primary)">${cert}</span></div>`).join('')}</div>
+          <div class="cc-card"><h4 style="margin-bottom:8px">🌍 International certifications</h4>${c.certifications.international.map(cert=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><i class="ti ti-check" style="color:#5DCAA5;font-size:14px" aria-hidden="true"></i><span style="font-size:13px;color:var(--text-primary)">${cert}</span></div>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-roadmap" class="cc-panel">
+      <div class="cc-section">
+        <h3><i class="ti ti-road" aria-hidden="true"></i> Your year-by-year success roadmap</h3>
+        <div class="cc-roadmap">
+          ${c.roadmap.map(r=>`<div class="cc-rm-item"><h4>${r.year} — ${r.focus}</h4><p>${r.actions}</p></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-ai" class="cc-panel">
+      <div class="cc-section">
+        <h3><i class="ti ti-robot" aria-hidden="true"></i> AI impact analysis</h3>
+        <div class="cc-ai-badge ${aiColor}"><i class="ti ${aiIcon}" aria-hidden="true"></i> AI risk: ${c.aiImpact.risk} — Safety score ${c.aiImpact.safetyScore}/100</div>
+        <div class="cc-card" style="margin-bottom:10px"><p>${c.aiImpact.futureNote}</p></div>
+        <div class="cc-card"><h4 style="margin-bottom:8px">AI tools to learn for your field</h4>${c.aiImpact.aiTools.map(t=>`<span class="cc-tag blue">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+
+    <div class="cc-cta-box">
+      <h3>Still unsure about your course?</h3>
+      <p>Ask the AI assistant anything — career options, comparisons, salary tips, or what to do next.</p>
+      <button class="cc-cta-btn" onclick="sendPrompt('I am studying ${c.name}. What should I do in the next 30 days to set myself up for success?')">Get your 30-day plan ↗</button>
+    </div>
+  </div>`;
+
+  el.querySelectorAll('.cc-skill-fill').forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0';
+    setTimeout(()=>{ bar.style.width = w; }, 100);
+  });
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.cc-tab').forEach((t,i) => {
+    const panels = ['overview','careers','salary','skills','certs','roadmap','ai'];
+    t.classList.toggle('active', panels[i] === name);
+  });
+  document.querySelectorAll('.cc-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'panel-'+name);
+  });
+}
+</script>
